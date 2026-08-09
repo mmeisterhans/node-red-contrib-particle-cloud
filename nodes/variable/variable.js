@@ -42,7 +42,7 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-variable', ParticleVariableNode);
+	RED.nodes.registerType('particle-cloud-variable', ParticleVariableNode);
 
 
 };

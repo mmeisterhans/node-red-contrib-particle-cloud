@@ -49,6 +49,6 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-subscribe', ParticleSubscribeNode);
+	RED.nodes.registerType('particle-cloud-subscribe', ParticleSubscribeNode);
 
 };

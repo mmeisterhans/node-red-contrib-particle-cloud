@@ -21,7 +21,7 @@ describe('Particle operation nodes', () => {
 			this.getApi = () => api;
 		}
 
-		RED.nodes.registerType('test-particle-config', TestConfigNode);
+		RED.nodes.registerType('test-particle-cloud-config', TestConfigNode);
 	}
 
 	beforeEach((done) => {
@@ -43,12 +43,12 @@ describe('Particle operation nodes', () => {
 
 	it('loads operation types and keeps function and subscribe output shapes', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'publish-1', type: 'particle-publish', auth: 'config-1', endpoint: 'user', event: 'test' },
-			{ id: 'subscribe-1', type: 'particle-subscribe', auth: 'config-1', endpoint: 'user', event: 'test' },
-			{ id: 'function-1', type: 'particle-function', auth: 'config-1', endpoint: 'user', device: '', function: '' },
-			{ id: 'variable-1', type: 'particle-variable', auth: 'config-1', endpoint: 'user', device: '', variable: '' },
-			{ id: 'api-1', type: 'particle-api', auth: 'config-1', method: 'get', url: '' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'publish-1', type: 'particle-cloud-publish', auth: 'config-1', endpoint: 'user', event: 'test' },
+			{ id: 'subscribe-1', type: 'particle-cloud-subscribe', auth: 'config-1', endpoint: 'user', event: 'test' },
+			{ id: 'function-1', type: 'particle-cloud-function', auth: 'config-1', endpoint: 'user', device: '', function: '' },
+			{ id: 'variable-1', type: 'particle-cloud-variable', auth: 'config-1', endpoint: 'user', device: '', variable: '' },
+			{ id: 'api-1', type: 'particle-cloud-api', auth: 'config-1', method: 'get', url: '' }
 		];
 
 		helper.load(
@@ -92,12 +92,12 @@ describe('Particle operation nodes', () => {
 		const authenticationError = new Error('Invalid Particle credentials');
 		api.login.rejects(authenticationError);
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'publish-1', type: 'particle-publish', auth: 'config-1', endpoint: 'user', event: 'test' },
-			{ id: 'subscribe-1', type: 'particle-subscribe', auth: 'config-1', endpoint: 'user', event: 'test' },
-			{ id: 'function-1', type: 'particle-function', auth: 'config-1', endpoint: 'user', device: '', function: '' },
-			{ id: 'variable-1', type: 'particle-variable', auth: 'config-1', endpoint: 'user', device: '', variable: '' },
-			{ id: 'api-1', type: 'particle-api', auth: 'config-1', method: 'get', url: '' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'publish-1', type: 'particle-cloud-publish', auth: 'config-1', endpoint: 'user', event: 'test' },
+			{ id: 'subscribe-1', type: 'particle-cloud-subscribe', auth: 'config-1', endpoint: 'user', event: 'test' },
+			{ id: 'function-1', type: 'particle-cloud-function', auth: 'config-1', endpoint: 'user', device: '', function: '' },
+			{ id: 'variable-1', type: 'particle-cloud-variable', auth: 'config-1', endpoint: 'user', device: '', variable: '' },
+			{ id: 'api-1', type: 'particle-cloud-api', auth: 'config-1', method: 'get', url: '' }
 		];
 
 		helper.load(
@@ -123,8 +123,8 @@ describe('Particle operation nodes', () => {
 
 	it('ignores Inject payloads for API GET requests', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'api-1', type: 'particle-api', auth: 'config-1', method: 'get', url: 'v1/devices' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'api-1', type: 'particle-cloud-api', auth: 'config-1', method: 'get', url: 'v1/devices' }
 		];
 
 		helper.load([testNodes, apiNode], flow, async () => {
@@ -149,8 +149,8 @@ describe('Particle operation nodes', () => {
 
 	it('uses message API request primitives when method and URL are not configured', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'api-1', type: 'particle-api', auth: 'config-1', method: '', url: '' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'api-1', type: 'particle-cloud-api', auth: 'config-1', method: '', url: '' }
 		];
 
 		helper.load([testNodes, apiNode], flow, async () => {
@@ -181,10 +181,10 @@ describe('Particle operation nodes', () => {
 
 	it('routes function calls through the selected Product endpoint', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
 			{
 				id: 'function-1',
-				type: 'particle-function',
+				type: 'particle-cloud-function',
 				auth: 'config-1',
 				endpoint: 'product',
 				productIdOrSlug: 'weather-stations',
@@ -214,10 +214,10 @@ describe('Particle operation nodes', () => {
 
 	it('uses msg.payload as a function argument fallback', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
 			{
 				id: 'function-1',
-				type: 'particle-function',
+				type: 'particle-cloud-function',
 				auth: 'config-1',
 				endpoint: 'user',
 				device: 'device-id',
@@ -247,10 +247,10 @@ describe('Particle operation nodes', () => {
 
 	it('prefers a configured function argument over message values', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
 			{
 				id: 'function-1',
-				type: 'particle-function',
+				type: 'particle-cloud-function',
 				auth: 'config-1',
 				endpoint: 'user',
 				device: 'device-id',
@@ -285,10 +285,10 @@ describe('Particle operation nodes', () => {
 			productIdOrSlug: 'weather-stations'
 		};
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			Object.assign({ id: 'variable-1', type: 'particle-variable', device: 'device-id', variable: 'temperature' }, productContext),
-			Object.assign({ id: 'publish-1', type: 'particle-publish', event: 'status' }, productContext),
-			Object.assign({ id: 'subscribe-1', type: 'particle-subscribe', event: 'status', device: '' }, productContext)
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			Object.assign({ id: 'variable-1', type: 'particle-cloud-variable', device: 'device-id', variable: 'temperature' }, productContext),
+			Object.assign({ id: 'publish-1', type: 'particle-cloud-publish', event: 'status' }, productContext),
+			Object.assign({ id: 'subscribe-1', type: 'particle-cloud-subscribe', event: 'status', device: '' }, productContext)
 		];
 
 		helper.load([testNodes, variableNode, publishNode, subscribeNode], flow, async () => {
@@ -324,8 +324,8 @@ describe('Particle operation nodes', () => {
 
 	it('prefers msg.data over msg.payload when Publish data is not configured', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'publish-1', type: 'particle-publish', auth: 'config-1', endpoint: 'user', event: 'status', data: '' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'publish-1', type: 'particle-cloud-publish', auth: 'config-1', endpoint: 'user', event: 'status', data: '' }
 		];
 
 		helper.load([testNodes, publishNode], flow, async () => {
@@ -349,10 +349,10 @@ describe('Particle operation nodes', () => {
 
 	it('prefers configured Publish data over message values', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
 			{
 				id: 'publish-1',
-				type: 'particle-publish',
+				type: 'particle-cloud-publish',
 				auth: 'config-1',
 				endpoint: 'user',
 				event: 'status',
@@ -381,9 +381,9 @@ describe('Particle operation nodes', () => {
 
 	it('rejects unknown endpoints and Product endpoints without a product identifier', (done) => {
 		const flow = [
-			{ id: 'config-1', type: 'test-particle-config' },
-			{ id: 'invalid-endpoint', type: 'particle-publish', auth: 'config-1', endpoint: 'invalid', event: 'test' },
-			{ id: 'missing-product', type: 'particle-variable', auth: 'config-1', endpoint: 'product', device: 'device-id', variable: 'temperature' }
+			{ id: 'config-1', type: 'test-particle-cloud-config' },
+			{ id: 'invalid-endpoint', type: 'particle-cloud-publish', auth: 'config-1', endpoint: 'invalid', event: 'test' },
+			{ id: 'missing-product', type: 'particle-cloud-variable', auth: 'config-1', endpoint: 'product', device: 'device-id', variable: 'temperature' }
 		];
 
 		helper.load([testNodes, publishNode, variableNode], flow, async () => {

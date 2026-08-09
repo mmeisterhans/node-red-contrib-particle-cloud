@@ -1,9 +1,9 @@
 <script type="text/javascript">
-	RED.nodes.registerType('particle-function', {
+	RED.nodes.registerType('particle-cloud-function', {
 		category: 'Particle', color: '#00aeef',
 		defaults: {
 			name: { value: '' },
-			auth: { type: 'particle-config', required: true },
+			auth: { type: 'particle-cloud-config', required: true },
 			function: { value: '' },
 			argument: { value: '' },
 			endpoint: { value: 'user', required: true },
@@ -24,7 +24,7 @@
 	});
 </script>
 
-<script type="text/x-red" data-template-name="particle-function">
+<script type="text/x-red" data-template-name="particle-cloud-function">
 	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
 	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
 	<div class="form-row"><label for="node-input-function"><i class="fa fa-bolt"></i> Function</label><input type="text" id="node-input-function" placeholder="Function name"></div>
@@ -43,7 +43,7 @@
 	<div class="form-row" id="particle-function-product-row"><label for="node-input-productIdOrSlug"><i class="fa fa-cubes"></i> Product</label><input type="text" id="node-input-productIdOrSlug" placeholder="Product ID or slug"></div>
 </script>
 
-<script type="text/x-red" data-help-name="particle-function">
+<script type="text/x-red" data-help-name="particle-cloud-function">
 	<p>Calls a Cloud function exposed by Particle device firmware.</p>
 	<h3>Inputs</h3>
 	<dl class="message-properties">

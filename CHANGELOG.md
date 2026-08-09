@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0 - 2026-08-09
+
+### Changed
+
+- Renamed all Node-RED type IDs from `particle-*` to `particle-cloud-*` so this package can coexist with the abandoned official package. Flows from the official package and this package's `0.1.0` release require explicit migration.
+
 ## 0.1.0 - 2026-08-09
 
 ### Added

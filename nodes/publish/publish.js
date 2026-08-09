@@ -37,6 +37,6 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-publish', ParticlePublishNode);
+	RED.nodes.registerType('particle-cloud-publish', ParticlePublishNode);
 
 };

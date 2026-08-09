@@ -1,20 +1,20 @@
 <script type="text/javascript">
-	RED.nodes.registerType('particle-api', {
+	RED.nodes.registerType('particle-cloud-api', {
 		category: 'Particle', color: '#00aeef',
-		defaults: { name: { value: '' }, auth: { type: 'particle-config', required: true }, method: { value: '' }, url: { value: '' } },
+		defaults: { name: { value: '' }, auth: { type: 'particle-cloud-config', required: true }, method: { value: '' }, url: { value: '' } },
 		inputs: 1, outputs: 1, icon: 'particle.png', paletteLabel: 'particle api',
 		label: function() { return this.name || (this.url ? (this.method || 'msg.method').toUpperCase() + ' ' + this.url : 'particle api'); }
 	});
 </script>
 
-<script type="text/x-red" data-template-name="particle-api">
+<script type="text/x-red" data-template-name="particle-cloud-api">
 	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
 	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
 	<div class="form-row"><label for="node-input-method"><i class="fa fa-tasks"></i> Method</label><select id="node-input-method"><option value="">Use msg.method</option><option value="get">GET</option><option value="post">POST</option><option value="put">PUT</option><option value="patch">PATCH</option><option value="delete">DELETE</option></select></div>
 	<div class="form-row"><label for="node-input-url"><i class="fa fa-globe"></i> API path</label><input type="text" id="node-input-url" placeholder="v1/devices"></div>
 </script>
 
-<script type="text/x-red" data-help-name="particle-api">
+<script type="text/x-red" data-help-name="particle-cloud-api">
 	<p>Sends an authenticated request to the Particle Cloud API.</p>
 	<h3>Inputs</h3>
 	<dl class="message-properties">

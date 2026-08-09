@@ -7,7 +7,7 @@ const configNode = require('../nodes/config/config');
 
 helper.init(require.resolve('node-red'));
 
-describe('particle-config', () => {
+describe('particle-cloud-config', () => {
 	beforeEach((done) => {
 		helper.startServer(done);
 	});
@@ -20,7 +20,7 @@ describe('particle-config', () => {
 	it('owns one API service and loads the access token from credentials', (done) => {
 		const flow = [{
 			id: 'config-1',
-			type: 'particle-config',
+			type: 'particle-cloud-config',
 			authType: 'accessToken'
 		}];
 
@@ -44,7 +44,7 @@ describe('particle-config', () => {
 	it('loads OAuth client credentials from the credential store', (done) => {
 		const flow = [{
 			id: 'config-1',
-			type: 'particle-config',
+			type: 'particle-cloud-config',
 			authType: 'oauthClient',
 			clientId: 'client-id'
 		}];

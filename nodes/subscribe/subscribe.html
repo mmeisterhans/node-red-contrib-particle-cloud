@@ -1,10 +1,10 @@
 <script type="text/javascript">
-	RED.nodes.registerType('particle-subscribe', {
+	RED.nodes.registerType('particle-cloud-subscribe', {
 		category: 'Particle',
 		color: '#00aeef',
 		defaults: {
 			name: { value: '' },
-			auth: { type: 'particle-config', required: true },
+			auth: { type: 'particle-cloud-config', required: true },
 			endpoint: { value: 'user', required: true },
 			productIdOrSlug: {
 				value: '',
@@ -30,7 +30,7 @@
 	});
 </script>
 
-<script type="text/x-red" data-template-name="particle-subscribe">
+<script type="text/x-red" data-template-name="particle-cloud-subscribe">
 	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
 	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
 	<div class="form-row"><label for="node-input-event"><i class="fa fa-comment"></i> Event</label><input type="text" id="node-input-event" placeholder="Event name prefix"></div>
@@ -48,7 +48,7 @@
 	<div class="form-row" id="particle-subscribe-product-row"><label for="node-input-productIdOrSlug"><i class="fa fa-cubes"></i> Product</label><input type="text" id="node-input-productIdOrSlug" placeholder="Product ID or slug"></div>
 </script>
 
-<script type="text/x-red" data-help-name="particle-subscribe">
+<script type="text/x-red" data-help-name="particle-cloud-subscribe">
 	<p>Subscribes to Particle Cloud events and starts a flow when a matching event is received.</p>
 	<h3>Outputs</h3>
 	<dl class="message-properties">

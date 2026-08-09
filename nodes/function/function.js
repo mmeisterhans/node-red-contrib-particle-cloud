@@ -43,6 +43,6 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-function', ParticleFunctionNode);
+	RED.nodes.registerType('particle-cloud-function', ParticleFunctionNode);
 
 };

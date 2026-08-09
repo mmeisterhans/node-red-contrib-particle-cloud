@@ -54,7 +54,7 @@
   },
   {
     "id": "example-particle-publish",
-    "type": "particle-publish",
+    "type": "particle-cloud-publish",
     "z": "example-particle-cloud-tab",
     "name": "Publish smoke event",
     "auth": "example-particle-cloud-config",
@@ -68,7 +68,7 @@
   },
   {
     "id": "example-particle-subscribe",
-    "type": "particle-subscribe",
+    "type": "particle-cloud-subscribe",
     "z": "example-particle-cloud-tab",
     "name": "Receive smoke events",
     "auth": "example-particle-cloud-config",
@@ -133,7 +133,7 @@
   },
   {
     "id": "example-particle-function",
-    "type": "particle-function",
+    "type": "particle-cloud-function",
     "z": "example-particle-cloud-tab",
     "name": "Call device function",
     "auth": "example-particle-cloud-config",
@@ -171,7 +171,7 @@
   },
   {
     "id": "example-particle-variable",
-    "type": "particle-variable",
+    "type": "particle-cloud-variable",
     "z": "example-particle-cloud-tab",
     "name": "Read device variable",
     "auth": "example-particle-cloud-config",
@@ -218,7 +218,7 @@
   },
   {
     "id": "example-particle-api-list-devices",
-    "type": "particle-api",
+    "type": "particle-cloud-api",
     "z": "example-particle-cloud-tab",
     "name": "List product devices",
     "auth": "example-particle-cloud-config",
@@ -253,7 +253,7 @@
   },
   {
     "id": "example-particle-api-token-details",
-    "type": "particle-api",
+    "type": "particle-cloud-api",
     "z": "example-particle-cloud-tab",
     "name": "Token details",
     "auth": "example-particle-cloud-config",
@@ -288,7 +288,7 @@
   },
   {
     "id": "example-particle-api-ping",
-    "type": "particle-api",
+    "type": "particle-cloud-api",
     "z": "example-particle-cloud-tab",
     "name": "Ping device",
     "auth": "example-particle-cloud-config",
@@ -329,7 +329,7 @@
   },
   {
     "id": "example-particle-api-search",
-    "type": "particle-api",
+    "type": "particle-cloud-api",
     "z": "example-particle-cloud-tab",
     "name": "Search Sandbox devices",
     "auth": "example-particle-cloud-config",
@@ -357,7 +357,7 @@
   },
   {
     "id": "example-particle-cloud-config",
-    "type": "particle-config",
+    "type": "particle-cloud-config",
     "name": "Particle Cloud credentials",
     "authType": "accessToken",
     "clientId": ""

@@ -30,7 +30,7 @@ Before updating `particle-api-js`:
 5. Verify OAuth login/refresh remains serialized and `expires_in` seconds are converted to milliseconds.
 6. Verify independent event streams reconnect without creating or revoking tokens.
 
-The generic `particle-api` transport uses the Node.js `fetch` API rather than `particle-api-js`. Validate its URL, query, header, request-body, redirect, response-decoding, and error contracts separately when Node.js or the Particle Cloud API changes.
+The generic `particle-cloud-api` transport uses the Node.js `fetch` API rather than `particle-api-js`. Validate its URL, query, header, request-body, redirect, response-decoding, and error contracts separately when Node.js or the Particle Cloud API changes.
 
 ## Particle Cloud API Review
 
@@ -57,7 +57,7 @@ With a Sandbox token and Photon 2 online:
 3. Publish the configured private test event.
 4. Receive the device event and verify event name, data, timestamp, and device ID.
 5. Call `nrSetState` and read `nrState`.
-6. Read device information through `particle-api`.
+6. Read device information through `particle-cloud-api`.
 7. Briefly interrupt connectivity and verify exactly one resumed subscription.
 
 Repeat a product-scoped operation when credentials are available. Record any untested live product path as a release limitation.

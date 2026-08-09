@@ -48,6 +48,6 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-api', ParticleAPINode);
+	RED.nodes.registerType('particle-cloud-api', ParticleAPINode);
 
 };

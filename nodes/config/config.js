@@ -31,7 +31,7 @@ module.exports = (RED) => {
 		});
 	}
 
-	RED.nodes.registerType('particle-config', ParticleConfigNode, {
+	RED.nodes.registerType('particle-cloud-config', ParticleConfigNode, {
 		credentials: {
 			accessToken: { type: 'password' },
 			clientSecret: { type: 'password' }

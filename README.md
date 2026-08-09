@@ -1,8 +1,6 @@
 # @mmeisterhans/node-red-contrib-particle-cloud
 
-A rewrite of the abandoned official Particle nodes for Node-RED 5 and current Particle Cloud APIs. The nodes use device-model-independent Cloud interfaces.
-
-This package and `@particle/node-red-contrib-particle-official` register the same node types, so they cannot be loaded together in one Node-RED runtime.
+A rewrite of the abandoned official Particle nodes for Node-RED 5 and current Particle Cloud APIs. The nodes use device-model-independent Cloud interfaces and distinct `particle-cloud-*` type IDs, so this package can coexist with the original package during migration.
 
 ## What Changed From the Official Nodes
 
@@ -23,11 +21,10 @@ This package rewrites the abandoned official nodes with a current runtime and a 
 
 ## Install
 
-Back up your flows and credentials, then remove the old Particle package before installing this package:
+Back up your flows and credentials before installing this package:
 
 ```bash
 cd ~/.node-red
-npm remove @particle/node-red-contrib-particle-official
 npm install @mmeisterhans/node-red-contrib-particle-cloud
 ```
 
@@ -47,7 +44,7 @@ npm install /absolute/path/to/node-red-contrib-particle-cloud
 
 After any install, npm audits the entire `~/.node-red` dependency tree. Reported vulnerabilities may therefore come from other installed nodes rather than this package. Run `npm audit --omit=dev` in this repository to check this package's runtime dependencies.
 
-Restart Node-RED after installation. Existing flows keep their node IDs and wiring, but the old and new packages cannot be loaded together.
+Restart Node-RED after installation. Flows from the abandoned official package are not automatically migrated because its routing and credential schemas differ. Recreate those nodes with the `particle-cloud-*` nodes and re-enter secrets through the Node-RED credential editor. Flows created with this package's `0.1.0` release use the previous type IDs and likewise require their types to be replaced when updating to a release containing the renamed nodes.
 
 ## Update
 
@@ -71,7 +68,7 @@ Review [CHANGELOG.md](CHANGELOG.md) before updating. Maintainers should follow [
 
 ## Authentication
 
-Create a `particle-config` node and choose one mode:
+Create a `particle-cloud-config` node and choose one mode:
 
 - **Access token (recommended):** Store a Particle access token in Node-RED credentials. Product integrations should use a least-privilege API-user token where possible.
 - **Two-Legged Auth (Server):** Store the ID and secret of an OAuth client created as **Two-Legged Auth (Server)**. The nodes exchange these credentials for a client-owner access token and manage that token automatically. Create the client from the Authentication page for the Particle user or product whose resources it should access. Your Particle role must permit OAuth client creation.
@@ -99,11 +96,11 @@ For a least-privilege API-user token, grant only the scopes required by the node
 
 | Node | Required API-user scope |
 | --- | --- |
-| `particle-publish` | `events:send` |
-| `particle-subscribe` | `events:get` |
-| `particle-function` | `devices.function:call` |
-| `particle-variable` | `devices.variable:get` |
-| `particle-api` | Depends on the configured API path and method; see the required scope for that endpoint in Particle's Cloud API reference. |
+| `particle-cloud-publish` | `events:send` |
+| `particle-cloud-subscribe` | `events:get` |
+| `particle-cloud-function` | `devices.function:call` |
+| `particle-cloud-variable` | `devices.variable:get` |
+| `particle-cloud-api` | Depends on the configured API path and method; see the required scope for that endpoint in Particle's Cloud API reference. |
 
 Grant the first four scopes to support all operation-specific nodes. These scope names apply to API users; human user tokens and product bearer tokens derive access from their owning user or OAuth client instead.
 
@@ -117,15 +114,15 @@ Client secrets and access tokens are stored only in Node-RED credentials and sho
 
 | Node | Purpose |
 | --- | --- |
-| `particle-publish` | Publish a private Cloud event; Data follows configured value, `msg.data`, then `msg.payload` precedence. |
-| `particle-subscribe` | Receive Cloud events as `{ event, payload, published_at, device }`. |
-| `particle-function` | Call a device function; returns its value in `msg.payload`. |
-| `particle-variable` | Read a device variable; returns its value in `msg.payload`. |
-| `particle-api` | Make a single, non-streaming GET, POST, PUT, PATCH, or DELETE request beneath `https://api.particle.io/`. |
+| `particle-cloud-publish` | Publish a private Cloud event; Data follows configured value, `msg.data`, then `msg.payload` precedence. |
+| `particle-cloud-subscribe` | Receive Cloud events as `{ event, payload, published_at, device }`. |
+| `particle-cloud-function` | Call a device function; returns its value in `msg.payload`. |
+| `particle-cloud-variable` | Read a device variable; returns its value in `msg.payload`. |
+| `particle-cloud-api` | Make a single, non-streaming GET, POST, PUT, PATCH, or DELETE request beneath `https://api.particle.io/`. |
 
 Configured node values take precedence over message fields. Publish data and function arguments serialize objects and arrays as JSON and convert other non-string values to strings. Each operation selects either the **User endpoint** (`/v1/devices/...`) or the **Product endpoint** (`/v1/products/:productIdOrSlug/...`). These names describe the API route, not the credential scope: a User endpoint is not necessarily limited to Sandbox devices. Product endpoints require a product ID or slug; the selected credential determines whether Particle authorizes the request.
 
-For `particle-api`, configure a relative API path and method or supply them as `msg.url` and `msg.method`. Optional `msg.query` values become query parameters, `msg.headers` adds non-authentication request headers, and `msg.payload` supplies a JSON or text body for methods other than GET. Responses set `msg.statusCode` and decode JSON into `msg.payload`; text and CSV remain strings, and empty responses produce an empty string. Absolute URLs, redirects, path traversal, authentication-header overrides, binary responses, event streams, and multipart file transfers are rejected. Use the operation-specific Subscribe node for Particle event streams.
+For `particle-cloud-api`, configure a relative API path and method or supply them as `msg.url` and `msg.method`. Optional `msg.query` values become query parameters, `msg.headers` adds non-authentication request headers, and `msg.payload` supplies a JSON or text body for methods other than GET. Responses set `msg.statusCode` and decode JSON into `msg.payload`; text and CSV remain strings, and empty responses produce an empty string. Absolute URLs, redirects, path traversal, authentication-header overrides, binary responses, event streams, and multipart file transfers are rejected. Use the operation-specific Subscribe node for Particle event streams.
 
 Import [examples/particle-cloud-flow.json](examples/particle-cloud-flow.json) for publish, subscribe, function, variable, and API manual tests. After import, configure the Particle credentials node and replace `REPLACE_WITH_PRODUCT_ID_OR_SLUG` and `REPLACE_WITH_DEVICE_ID`. Flash [examples/photon2-cloud-smoke/photon2-cloud-smoke.ino](examples/photon2-cloud-smoke/photon2-cloud-smoke.ino) to run the `nrSetState` function and `nrState` variable tests. Example files contain no credentials.
 
@@ -140,7 +137,7 @@ The optional Photon 2 smoke test in [examples/photon2-cloud-smoke/photon2-cloud-
 - Authentication errors: verify the token or OAuth client credentials and their permissions.
 - No events: event filters use prefix matching; verify the device is online and publishing private events to the selected endpoint.
 - Rate limits: check Particle's current [Cloud API limits](https://docs.particle.io/reference/cloud-apis/api/#rate-limits).
-- Duplicate node types: uninstall the abandoned official package before loading this repository.
+- Missing nodes after updating from `0.1.0`: replace the previous `particle-*` type IDs with the corresponding `particle-cloud-*` nodes and redeploy.
 
 ## Development
 

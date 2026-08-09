@@ -2,7 +2,6 @@
   "name": "@mmeisterhans/node-red-contrib-particle-cloud",
   "version": "0.1.0",
   "description": "Rewrite of the abandoned official Particle nodes for Node-RED 5 and current Particle Cloud APIs",
-  "private": true,
   "scripts": {
     "audit:prod": "npm audit --omit=dev",
     "check": "npm run lint && npm test && npm run audit:prod && npm run pack:check",
@@ -73,7 +72,6 @@
     "node-red-node-test-helper": "^0.3.6",
     "sinon": "^22.1.0"
   },
-  "main": "eslint.config.js",
   "directories": {
     "example": "examples",
     "test": "test"

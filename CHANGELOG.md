@@ -42,4 +42,3 @@
 
 - Store access tokens and client secrets as Node-RED password credentials.
 - Remove the vulnerable direct lodash dependency.
-- Add a temporary `private: true` guard. No npm publication or release is authorized.

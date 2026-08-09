@@ -2,7 +2,7 @@
 
 A rewrite of the abandoned official Particle nodes for Node-RED 5 and current Particle Cloud APIs. The nodes use device-model-independent Cloud interfaces.
 
-This repository is under active development and is not published to npm yet. Its flow schema may change before the first release. This package and `@particle/node-red-contrib-particle-official` register the same node types, so they cannot be loaded together in one Node-RED runtime.
+This package and `@particle/node-red-contrib-particle-official` register the same node types, so they cannot be loaded together in one Node-RED runtime.
 
 ## What Changed From the Official Nodes
 
@@ -21,13 +21,20 @@ This package rewrites the abandoned official nodes with a current runtime and a 
 - Node-RED 5.x
 - A Particle Cloud access token or an OAuth client configured as **Two-Legged Auth (Server)**
 
-## Install From Git
+## Install
 
-Back up your flows and credentials, then remove the old Particle package before installing this repository:
+Back up your flows and credentials, then remove the old Particle package before installing this package:
 
 ```bash
 cd ~/.node-red
 npm remove @particle/node-red-contrib-particle-official
+npm install @mmeisterhans/node-red-contrib-particle-cloud
+```
+
+To install the current Git revision instead of the npm release:
+
+```bash
+cd ~/.node-red
 npm install github:mmeisterhans/node-red-contrib-particle-cloud
 ```
 
@@ -42,14 +49,14 @@ After any install, npm audits the entire `~/.node-red` dependency tree. Reported
 
 Restart Node-RED after installation. Existing flows keep their node IDs and wiring, but the old and new packages cannot be loaded together.
 
-After the first npm release, install the package with:
+## Update
+
+For an npm installation, update from the Node-RED user directory:
 
 ```bash
 cd ~/.node-red
-npm install @mmeisterhans/node-red-contrib-particle-cloud
+npm install @mmeisterhans/node-red-contrib-particle-cloud@latest
 ```
-
-## Update
 
 For a Git installation, pull the desired revision and reinstall it from `~/.node-red`. For a local clone:
 

@@ -67,7 +67,7 @@ Repeat a product-scoped operation when credentials are available. Record any unt
 Do not execute this section without explicit release approval.
 
 1. Recheck npm scope ownership and package availability for `@mmeisterhans/node-red-contrib-particle-cloud`.
-2. Remove `private: true` only in the reviewed release change.
+2. Confirm the package is intentionally publishable: `private` is absent and `publishConfig.access` is `public`.
 3. Confirm the semantic version and finalize changelog/migration notes.
 4. Run `npm ci`, `npm run check`, and install the final tarball in a disposable Node-RED user directory.
 5. Inspect the tarball and exported flows for secrets.

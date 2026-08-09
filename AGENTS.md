@@ -32,7 +32,7 @@ Prefer the existing abstractions over adding logic directly to individual nodes.
 
 - Store access tokens and client secrets through Node-RED credentials. Never commit or log credentials, local flow files, npm credentials, or exported secrets.
 - Work with existing uncommitted changes and do not revert unrelated user edits.
-- Do not publish packages, create tags or releases, change versions, or remove `private: true` without explicit approval.
+- Do not publish packages, create tags or releases, or change versions without explicit approval.
 - Follow the deferred release checklist in `MAINTAINING.md` only after explicit release approval.
 
 ## Development Workflow

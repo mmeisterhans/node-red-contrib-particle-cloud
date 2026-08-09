@@ -1,0 +1,47 @@
+<script type="text/javascript">
+	RED.nodes.registerType('particle-api', {
+		category: 'Particle', color: '#00aeef',
+		defaults: { name: { value: '' }, auth: { type: 'particle-config', required: true }, method: { value: '' }, url: { value: '' } },
+		inputs: 1, outputs: 1, icon: 'particle.png', paletteLabel: 'particle api',
+		label: function() { return this.name || (this.url ? (this.method || 'msg.method').toUpperCase() + ' ' + this.url : 'particle api'); }
+	});
+</script>
+
+<script type="text/x-red" data-template-name="particle-api">
+	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
+	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
+	<div class="form-row"><label for="node-input-method"><i class="fa fa-tasks"></i> Method</label><select id="node-input-method"><option value="">Use msg.method</option><option value="get">GET</option><option value="post">POST</option><option value="put">PUT</option><option value="patch">PATCH</option><option value="delete">DELETE</option></select></div>
+	<div class="form-row"><label for="node-input-url"><i class="fa fa-globe"></i> API path</label><input type="text" id="node-input-url" placeholder="v1/devices"></div>
+</script>
+
+<script type="text/x-red" data-help-name="particle-api">
+	<p>Sends an authenticated request to the Particle Cloud API.</p>
+	<h3>Inputs</h3>
+	<dl class="message-properties">
+		<dt class="optional">url <span class="property-type">string</span></dt>
+		<dd>A relative Particle API path when it is not configured in the node, for example <code>v1/devices</code>.</dd>
+		<dt class="optional">method <span class="property-type">string</span></dt>
+		<dd>One of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>PATCH</code>, or <code>DELETE</code> when the node is configured to use <code>msg.method</code>.</dd>
+		<dt class="optional">query <span class="property-type">object</span></dt>
+		<dd>Query parameters. Values can be strings, numbers, booleans, or arrays of those scalar types.</dd>
+		<dt class="optional">headers <span class="property-type">object</span></dt>
+		<dd>Additional request headers. Authentication and transport-managed headers cannot be overridden.</dd>
+		<dt class="optional">payload <span class="property-type">object | string</span></dt>
+		<dd>The request body. <code>GET</code> ignores this property; objects and arrays are sent as JSON, and strings are sent as text.</dd>
+	</dl>
+	<h3>Outputs</h3>
+	<dl class="message-properties">
+		<dt>payload <span class="property-type">object | array | string</span></dt>
+		<dd>The JSON, text, or CSV response body returned by Particle. Empty responses produce an empty string.</dd>
+		<dt>statusCode <span class="property-type">number</span></dt>
+		<dd>The HTTP status code returned by Particle.</dd>
+	</dl>
+	<h3>Details</h3>
+	<p>Configured URL and method values take precedence over message properties. The path is resolved beneath <code>https://api.particle.io/</code>; absolute URLs, protocol-relative URLs, external hosts, malformed paths, and path traversal are rejected so credentials cannot be sent elsewhere.</p>
+	<p>Start paths with the API version, normally <code>v1/</code>. Binary responses, event streams, multipart uploads, and absolute URLs are not supported by this node. Runtime errors can be handled by a Catch node.</p>
+	<p>There is no single API-user scope for this node. Grant the scope documented for the configured Particle API path and method.</p>
+	<h3>References</h3>
+	<ul>
+		<li><a href="https://docs.particle.io/reference/cloud-apis/api/" target="_blank">Particle Cloud API reference</a></li>
+	</ul>
+</script>

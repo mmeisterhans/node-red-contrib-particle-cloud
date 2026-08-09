@@ -1,0 +1,71 @@
+<script type="text/javascript">
+	RED.nodes.registerType('particle-variable', {
+		category: 'Particle', color: '#00aeef',
+		defaults: {
+			name: { value: '' },
+			auth: { type: 'particle-config', required: true },
+			variable: { value: '' },
+			endpoint: { value: 'user', required: true },
+			device: { value: '' },
+			productIdOrSlug: {
+				value: '',
+				validate: function(value) {
+					return this.endpoint !== 'product' || (value !== undefined && value !== null && String(value).trim() !== '');
+				}
+			}
+		},
+		inputs: 1, outputs: 1, icon: 'particle.png', paletteLabel: 'variable',
+		label: function() { return this.name || (this.variable ? 'variable ' + this.variable : 'variable'); },
+		oneditprepare: function() {
+			const updateEndpoint = () => $('#particle-variable-product-row').toggle($('#node-input-endpoint').val() === 'product');
+			$('#node-input-endpoint').on('change', updateEndpoint); updateEndpoint();
+		}
+	});
+</script>
+
+<script type="text/x-red" data-template-name="particle-variable">
+	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
+	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
+	<div class="form-row"><label for="node-input-variable"><i class="fa fa-code"></i> Variable</label><input type="text" id="node-input-variable" placeholder="Variable name"></div>
+	<div class="form-row"><label for="node-input-device"><i class="fa fa-microchip"></i> Device</label><input type="text" id="node-input-device" placeholder="Device name or ID"></div>
+	<div class="form-row"><label for="node-input-endpoint"><i class="fa fa-exchange"></i> Endpoint</label><select id="node-input-endpoint"><option value="user">User endpoint</option><option value="product">Product endpoint</option></select></div>
+	<div class="form-row">
+		<div class="form-tips">
+			<p>Endpoint selects the Particle Cloud API route, not the authentication method.</p>
+			<ul>
+				<li><b>API-user token:</b> Use the Product endpoint with the matching product ID or slug and the <code>devices.variable:get</code> scope.</li>
+				<li><b>Two-Legged Auth:</b> Use the User endpoint for a user-owned OAuth client or the matching Product endpoint for a product-owned OAuth client.</li>
+			</ul>
+		</div>
+	</div>
+	<div class="form-row" id="particle-variable-product-row"><label for="node-input-productIdOrSlug"><i class="fa fa-cubes"></i> Product</label><input type="text" id="node-input-productIdOrSlug" placeholder="Product ID or slug"></div>
+</script>
+
+<script type="text/x-red" data-help-name="particle-variable">
+	<p>Reads a Cloud variable exposed by Particle device firmware.</p>
+	<h3>Inputs</h3>
+	<dl class="message-properties">
+		<dt class="optional">device <span class="property-type">string</span></dt>
+		<dd>The device ID or name when it is not configured in the node.</dd>
+		<dt class="optional">variable <span class="property-type">string</span></dt>
+		<dd>The variable name when it is not configured in the node.</dd>
+	</dl>
+	<h3>Outputs</h3>
+	<dl class="message-properties">
+		<dt>payload <span class="property-type">any</span></dt>
+		<dd>The value returned by the Cloud variable.</dd>
+		<dt>variable <span class="property-type">string</span></dt>
+		<dd>The variable name that was read.</dd>
+		<dt>device <span class="property-type">string</span></dt>
+		<dd>The configured or supplied device ID or name.</dd>
+	</dl>
+	<h3>Details</h3>
+	<p>Cloud variables are registered in device firmware with <code>Particle.variable()</code>. Configured values take precedence over message properties. Boolean and numeric values, including <code>false</code> and <code>0</code>, are returned unchanged.</p>
+	<p>The <b>User endpoint</b> uses <code>/v1/devices/...</code>. The <b>Product endpoint</b> uses <code>/v1/products/:productIdOrSlug/...</code> and requires a product ID or slug. The selected credential determines whether Particle authorizes the request.</p>
+	<p>A least-privilege API-user token requires the <code>devices.variable:get</code> scope.</p>
+	<h3>References</h3>
+	<ul>
+		<li><a href="https://docs.particle.io/reference/cloud-apis/api/#get-a-variable-value" target="_blank">Particle get variable API</a></li>
+		<li><a href="https://docs.particle.io/reference/device-os/api/cloud-functions/particle-variable/" target="_blank">Defining variables in device firmware</a></li>
+	</ul>
+</script>

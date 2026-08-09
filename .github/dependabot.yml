@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      development-patch-minor:
+        dependency-type: development
+        update-types:
+          - patch
+          - minor
+    ignore:
+      - dependency-name: particle-api-js
+        update-types:
+          - version-update:semver-major
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

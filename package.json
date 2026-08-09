@@ -1,0 +1,82 @@
+{
+  "name": "@mmeisterhans/node-red-contrib-particle-cloud",
+  "version": "0.1.0",
+  "description": "Rewrite of the abandoned official Particle nodes for Node-RED 5 and current Particle Cloud APIs",
+  "private": true,
+  "scripts": {
+    "audit:prod": "npm audit --omit=dev",
+    "check": "npm run lint && npm test && npm run audit:prod && npm run pack:check",
+    "lint": "eslint .",
+    "pack:check": "npm pack --dry-run",
+    "test": "mocha \"test/**/*.spec.js\""
+  },
+  "packageManager": "npm@11.8.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmeisterhans/node-red-contrib-particle-cloud.git"
+  },
+  "keywords": [
+    "node-red",
+    "node-red-contrib",
+    "particle",
+    "particle-cloud",
+    "particle-iot",
+    "photon-2",
+    "iot",
+    "oauth"
+  ],
+  "engines": {
+    "node": ">=22.9 <25"
+  },
+  "files": [
+    "nodes/",
+    "src/",
+    "examples/",
+    "CHANGELOG.md",
+    "MAINTAINING.md"
+  ],
+  "node-red": {
+    "version": ">=5 <6",
+    "nodes": {
+      "config": "nodes/config/config.js",
+      "publish": "nodes/publish/publish.js",
+      "subscribe": "nodes/subscribe/subscribe.js",
+      "variable": "nodes/variable/variable.js",
+      "function": "nodes/function/function.js",
+      "api": "nodes/api/api.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Max Meisterhans (https://github.com/mmeisterhans)",
+  "contributors": [
+    {
+      "name": "Wojtek 'suda' Siudzinski"
+    }
+  ],
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mmeisterhans/node-red-contrib-particle-cloud/issues"
+  },
+  "homepage": "https://github.com/mmeisterhans/node-red-contrib-particle-cloud#readme",
+  "dependencies": {
+    "particle-api-js": "^12.0.3"
+  },
+  "peerDependencies": {
+    "node-red": ">=5 <6"
+  },
+  "devDependencies": {
+    "eslint": "^10.0.3",
+    "mocha": "^11.7.4",
+    "node-red": "^5.0.4",
+    "node-red-node-test-helper": "^0.3.6",
+    "sinon": "^21.0.0"
+  },
+  "main": "eslint.config.js",
+  "directories": {
+    "example": "examples",
+    "test": "test"
+  },
+  "type": "commonjs"
+}

@@ -1,0 +1,72 @@
+<script type="text/javascript">
+	RED.nodes.registerType('particle-publish', {
+		category: 'Particle',
+		color: '#00aeef',
+		defaults: {
+			name: { value: '' },
+			auth: { type: 'particle-config', required: true },
+			endpoint: { value: 'user', required: true },
+			productIdOrSlug: {
+				value: '',
+				validate: function(value) {
+					return this.endpoint !== 'product' || (value !== undefined && value !== null && String(value).trim() !== '');
+				}
+			},
+			event: { value: '' },
+			data: { value: '' }
+		},
+		inputs: 1,
+		outputs: 0,
+		icon: 'particle.png',
+		align: 'right',
+		paletteLabel: 'publish',
+		label: function() {
+			return this.name || (this.event ? 'publish "' + this.event + '" event' : 'publish');
+		},
+		oneditprepare: function() {
+			const updateEndpoint = () => $('#particle-publish-product-row').toggle($('#node-input-endpoint').val() === 'product');
+			$('#node-input-endpoint').on('change', updateEndpoint);
+			updateEndpoint();
+		}
+	});
+</script>
+
+<script type="text/x-red" data-template-name="particle-publish">
+	<div class="form-row"><label for="node-input-name"><i class="fa fa-tag"></i> Name</label><input type="text" id="node-input-name"></div>
+	<div class="form-row"><label for="node-input-auth"><i class="fa fa-user"></i> Auth</label><input type="text" id="node-input-auth"></div>
+	<div class="form-row"><label for="node-input-event"><i class="fa fa-comment"></i> Event</label><input type="text" id="node-input-event" placeholder="Event name"></div>
+	<div class="form-row"><label for="node-input-data"><i class="fa fa-file-text-o"></i> Data</label><input type="text" id="node-input-data" placeholder="Event data"></div>
+	<div class="form-row"><label for="node-input-endpoint"><i class="fa fa-exchange"></i> Endpoint</label><select id="node-input-endpoint"><option value="user">User endpoint</option><option value="product">Product endpoint</option></select></div>
+	<div class="form-row">
+		<div class="form-tips">
+			<p>Endpoint selects the Particle Cloud API route, not the authentication method.</p>
+			<ul>
+				<li><b>API-user token:</b> Use the Product endpoint with the matching product ID or slug and the <code>events:send</code> scope.</li>
+				<li><b>Two-Legged Auth:</b> Use the User endpoint for a user-owned OAuth client or the matching Product endpoint for a product-owned OAuth client.</li>
+			</ul>
+		</div>
+	</div>
+	<div class="form-row" id="particle-publish-product-row"><label for="node-input-productIdOrSlug"><i class="fa fa-cubes"></i> Product</label><input type="text" id="node-input-productIdOrSlug" placeholder="Product ID or slug"></div>
+</script>
+
+<script type="text/x-red" data-help-name="particle-publish">
+	<p>Publishes a private event from a flow through the Particle Cloud.</p>
+	<h3>Inputs</h3>
+	<dl class="message-properties">
+		<dt class="optional">event <span class="property-type">string</span></dt>
+		<dd>The event name when it is not configured in the node.</dd>
+		<dt class="optional">data <span class="property-type">any</span></dt>
+		<dd>The event data when it is not configured in the node.</dd>
+		<dt class="optional">payload <span class="property-type">any</span></dt>
+		<dd>A fallback for event data when neither the node nor <code>msg.data</code> supplies one.</dd>
+	</dl>
+	<h3>Details</h3>
+	<p>The node publishes a private Particle event. Event data precedence is the configured Data field, then <code>msg.data</code>, then <code>msg.payload</code>. Objects and arrays are serialized as JSON, while other non-string values are converted to strings.</p>
+	<p>The <b>User endpoint</b> publishes through <code>/v1/devices/events</code>. The <b>Product endpoint</b> publishes through <code>/v1/products/:productIdOrSlug/events</code> and requires a product ID or slug. The selected credential determines whether Particle authorizes the request.</p>
+	<p>A least-privilege API-user token requires the <code>events:send</code> scope.</p>
+	<h3>References</h3>
+	<ul>
+		<li><a href="https://docs.particle.io/reference/cloud-apis/api/#publish-an-event" target="_blank">Particle publish event API</a></li>
+		<li><a href="https://docs.particle.io/reference/device-os/api/subscribe/subscribe/" target="_blank">Subscribing to events in device firmware</a></li>
+	</ul>
+</script>

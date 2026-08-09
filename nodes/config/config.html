@@ -1,0 +1,84 @@
+<script type="text/javascript">
+    RED.nodes.registerType('particle-config', {
+		category: 'config',
+		defaults: {
+            name: { value: '' },
+            authType: { value: 'accessToken', required: true },
+            clientId: {
+                value: '',
+                validate: function(value) {
+                    return this.authType !== 'oauthClient' || (value !== undefined && value !== null && String(value).trim() !== '');
+                }
+            }
+        },
+        credentials: {
+            accessToken: { type: 'password' },
+            clientSecret: { type: 'password' }
+		},
+		label: function() {
+            return this.name || (this.authType === 'oauthClient' && this.clientId
+                ? this.clientId
+                : 'Particle Cloud');
+        },
+        oneditprepare: function() {
+            const updateAuthFields = () => {
+                const usesOAuth = $('#node-config-input-authType').val() === 'oauthClient';
+                $('.particle-access-token-row').toggle(!usesOAuth);
+                $('.particle-oauth-row').toggle(usesOAuth);
+            };
+
+            $('#node-config-input-authType').on('change', updateAuthFields);
+            updateAuthFields();
+		}
+    });
+</script>
+
+<style>
+    .particle-config-help-link {
+        color: var(--red-ui-text-color-link) !important;
+        text-decoration: underline;
+    }
+
+    .particle-config-help-link:hover,
+    .particle-config-help-link:focus {
+        text-decoration-thickness: 2px;
+    }
+</style>
+
+<script type="text/x-red" data-template-name="particle-config">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-config-input-name" placeholder="Particle Cloud">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-authType"><i class="fa fa-key"></i> Authentication</label>
+        <select id="node-config-input-authType">
+            <option value="accessToken">Access token</option>
+            <option value="oauthClient">Two-Legged Auth (Server)</option>
+        </select>
+    </div>
+    <div class="form-row particle-access-token-row">
+        <label for="node-config-input-accessToken"><i class="fa fa-lock"></i> Access token</label>
+        <input type="password" id="node-config-input-accessToken">
+    </div>
+    <div class="form-row">
+        <p class="particle-access-token-row">
+			For product automation, create a least-privilege <a class="particle-config-help-link" href="https://docs.particle.io/getting-started/cloud/cloud-api/#api-users" target="_blank" rel="noopener noreferrer">API user</a> from the product or organization Team page and enter its token above. For personal or Sandbox devices, create a user token with the <a class="particle-config-help-link" href="https://docs.particle.io/reference/developer-tools/cli/#particle-token-create" target="_blank" rel="noopener noreferrer">Particle CLI</a>.
+        </p>
+        <p class="particle-access-token-row">
+			API-user scopes: publish <code>events:send</code>, subscribe <code>events:get</code>, function <code>devices.function:call</code>, and variable <code>devices.variable:get</code>. The Particle API node requires the scope documented for its configured endpoint.
+        </p>
+		<p class="particle-access-token-row">Authentication and endpoint selection are independent. Select the User endpoint or Product endpoint in each operation node according to the credential and Particle Cloud API being used.</p>
+    </div>
+    <div class="form-row particle-oauth-row">
+        <label for="node-config-input-clientId"><i class="fa fa-id-badge"></i> Client ID</label>
+        <input type="text" id="node-config-input-clientId">
+    </div>
+    <div class="form-row particle-oauth-row">
+        <label for="node-config-input-clientSecret"><i class="fa fa-user-secret"></i> Client Secret</label>
+        <input type="password" id="node-config-input-clientSecret">
+    </div>
+    <div class="form-row particle-oauth-row">
+		<p>Enter existing <strong>Two-Legged Auth (Server)</strong> client credentials from the <a class="particle-config-help-link" href="https://console.particle.io/" target="_blank" rel="noopener noreferrer">Particle Console</a>. This node obtains and renews an access token for the client owner. Create the client in the user or product Authentication context appropriate to the devices you need to access; a product-owned client produces a product bearer token restricted to that product. See Particle's <a class="particle-config-help-link" href="https://docs.particle.io/reference/cloud-apis/authentication/" target="_blank" rel="noopener noreferrer">OAuth documentation</a>.</p>
+    </div>
+</script>

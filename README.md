@@ -44,7 +44,7 @@ npm install /absolute/path/to/node-red-contrib-particle-cloud
 
 After any install, npm audits the entire `~/.node-red` dependency tree. Reported vulnerabilities may therefore come from other installed nodes rather than this package. Run `npm audit --omit=dev` in this repository to check this package's runtime dependencies.
 
-Restart Node-RED after installation. Flows from the abandoned official package are not automatically migrated because its routing and credential schemas differ. Recreate those nodes with the `particle-cloud-*` nodes and re-enter secrets through the Node-RED credential editor. Flows created with this package's `0.1.0` release use the previous type IDs and likewise require their types to be replaced when updating to a release containing the renamed nodes.
+Restart Node-RED after installation. Flows from the abandoned official package are not automatically migrated because its routing and credential schemas differ. Recreate those nodes with the `particle-cloud-*` nodes and re-enter secrets through the Node-RED credential editor. 
 
 ## Update
 

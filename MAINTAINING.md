@@ -66,13 +66,15 @@ Repeat a product-scoped operation when credentials are available. Record any unt
 
 Do not execute this section without explicit release approval.
 
-1. Recheck npm scope ownership and package availability for `@mmeisterhans/node-red-contrib-particle-cloud`.
-2. Confirm the package is intentionally publishable: `private` is absent and `publishConfig.access` is `public`.
-3. Confirm the semantic version and finalize changelog/migration notes.
-4. Run `npm ci`, `npm run check`, and install the final tarball in a disposable Node-RED user directory.
-5. Inspect the tarball and exported flows for secrets.
-6. Confirm npm 2FA/provenance requirements and package ownership.
-7. Obtain explicit approval before creating a tag, GitHub release, or running `npm publish`.
-8. After publication, install the package from npm in a clean Node-RED user directory and verify its editors and example flow.
-9. Create the GitHub release from the approved version tag.
-10. Submit the scoped package manually at https://flows.nodered.org/add/node; npm packages are not indexed automatically.
+1. Start from a clean worktree. Confirm the release commit is pushed and required CI checks pass.
+2. Confirm the semantic version agrees in `package.json`, `package-lock.json`, and `CHANGELOG.md`; finalize release and migration notes.
+3. Confirm the package is intentionally publishable: `private` is absent, `publishConfig.access` is `public`, and the npm package name is correct.
+4. Run `npm ci` and `npm run check` with the Node.js and npm versions declared by this repository.
+5. Run `npm pack`, inspect the generated `.tgz`, and verify that registered runtime/editor files, icons, documentation, and examples are included while tests, credentials, local flows, and other secrets are excluded.
+6. Install that exact `.tgz` in a disposable Node-RED user directory. Verify all editors load, import the example flow, exercise the relevant nodes, and stop and remove the disposable runtime afterward.
+7. Run `npm whoami`, recheck package ownership, and confirm the account's npm 2FA and provenance requirements.
+8. Obtain explicit approval before publishing, creating a Git tag, or creating a GitHub release.
+9. Publish the tested artifact with `npm publish ./<package-version>.tgz`; do not rebuild it between testing and publication.
+10. Verify the published version and dist-tag with `npm view`, then install the package from npm in a clean Node-RED user directory and repeat the editor and example-flow smoke checks.
+11. Create and push an annotated `v<version>` Git tag pointing to the exact published commit. Create the GitHub release from that tag, use the tag as the release title, include migration notes, and mark a normal current release as Latest rather than as a pre-release.
+12. For a package not yet listed in the Node-RED Flow Library, submit it manually at https://flows.nodered.org/add/node. Existing entries should refresh from npm; if an entry remains stale after the normal indexing delay, resubmit the same package name to request re-indexing.

@@ -31,8 +31,7 @@
     "nodes/",
     "src/",
     "examples/",
-    "CHANGELOG.md",
-    "MAINTAINING.md"
+    "CHANGELOG.md"
   ],
   "node-red": {
     "version": ">=5 <6",
